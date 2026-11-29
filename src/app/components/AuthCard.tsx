@@ -8,6 +8,8 @@ type AuthCardProps = {
   footer?: ReactNode;
 };
 
+/*Organiza os elementos em um cartão centralizado na página.
+O conteúdo é personalizado conforme as propriedades recebidas. Assim, diferentes páginas podem utilizar o mesmo visual, mudando apenas os textos e o formulário. */
 export default function AuthCard({ eyebrow, title, subtitle, children, footer }: AuthCardProps) {
   return (
     <div className="mx-auto flex max-w-md flex-col px-4 py-12 sm:py-16">
@@ -22,6 +24,7 @@ export default function AuthCard({ eyebrow, title, subtitle, children, footer }:
   );
 }
 
+//mensagens de erro nos formulários.
 export function FormError({ children }: { children?: ReactNode }) {
   if (!children) return null;
   return (

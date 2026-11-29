@@ -2,69 +2,59 @@
 
 [English](README.md) · **Português (Brasil)**
 
-Este documento apresenta o projeto Achados e Perdidos, desenvolvido como parte do curso Técnico em Desenvolvimento de Sistemas do Senac. A documentação será mantida em português e inglês, acompanhando a evolução do projeto.
+Este documento apresenta o projeto Achados e Perdidos, desenvolvido como parte do Curso Técnico em Desenvolvimento de Sistemas no Senac. A documentação será mantida em português e em inglês, mantendo ambas as versões atualizadas conforme o projeto evolui.
 
-# Live DEMO: https://lost-found-senac.lovable.app/
+# DEMO ao vivo: https://lost-found-senac.lovable.app/
 
 ## Equipe
 
 - **Turma:** TDS — turmas mistas 6570, 6756 e 6863
 - **Tech Lead:** Carolini Rodrigues
-- **Responsável pela apresentação:** Gabriel Lopes
-- **Integrantes:**
+- **Apresentação do Projeto:** Gabriel Lopes
+- **Membros da Equipe:**
   - Carolini Rodrigues — [GitHub](https://github.com/Caroliniz)
   - Felipe (6756) — GitHub a confirmar
   - Gabriel Lopes — GitHub a confirmar
   - Davi (V Marins) — GitHub a confirmar
 
-## Tema / área
+## Tema / Área
 
 Achados e perdidos — vida no campus e comunidade.
 
 ## Problema
 
-Em ambientes acadêmicos, é comum que estudantes, professores e funcionários percam ou encontrem objetos durante sua rotina.
-
-Muitas vezes, quem encontra um pertence não sabe como localizar seu proprietário, enquanto quem perdeu um objeto não possui um meio centralizado para verificar se alguém o encontrou.
-
-A falta de um espaço organizado para divulgar esses objetos dificulta a comunicação e a recuperação dos pertences.
+Em ambientes acadêmicos, estudantes, professores e funcionários costumam perder ou encontrar pertences pessoais durante suas rotinas diárias. As pessoas que encontram itens perdidos muitas vezes não sabem como localizar seus donos, enquanto quem perdeu algo carece de uma forma centralizada para verificar se alguém o encontrou. A ausência de uma plataforma organizada para compartilhar informações sobre esses itens dificulta a comunicação e a recuperação dos pertences.
 
 ## Solução
 
-O Achados e Perdidos é uma aplicação que tem como objetivo facilitar a identificação e a recuperação de objetos perdidos no ambiente acadêmico.
+O Achados e Perdidos é uma aplicação projetada para facilitar a identificação e a recuperação de itens perdidos em ambientes acadêmicos. A aplicação permitirá que pessoas que encontrarem objetos perdidos façam o upload de fotografias. Inteligência artificial será utilizada para analisar a imagem e gerar uma sugestão de descrição do item. Após o registro, a imagem será exibida na página principal da aplicação, permitindo que outros usuários naveguem pelos itens encontrados e reconheçam seus pertences.
 
-A aplicação permitirá que pessoas que encontrarem objetos registrem uma fotografia. A inteligência artificial será utilizada para analisar a imagem e gerar uma sugestão de descrição do objeto.
+### Principais Funcionalidades
 
-Após o cadastro, a imagem ficará disponível no menu principal da aplicação, permitindo que outras pessoas visualizem os objetos encontrados e reconheçam seus pertences.
+- Registro de itens encontrados por meio de fotografias.
+- Uso de inteligência artificial para gerar descrições de itens com base em imagens.
+- Exibição dos itens encontrados na página principal.
+- Navegação pelos itens publicados para ajudar os donos a reconhecerem seus pertences.
 
-### Funcionalidades principais
+Funcionalidades adicionais poderão ser documentadas à medida que forem implementadas.
 
-- Registro de objetos encontrados por meio de fotografias.
-- Utilização de inteligência artificial para gerar descrições dos objetos a partir das imagens.
-- Exibição dos objetos encontrados no menu principal.
-- Visualização dos objetos publicados para facilitar o reconhecimento pelos proprietários.
+## Stack Tecnológica
 
-Outras funcionalidades poderão ser documentadas conforme forem implementadas.
+### Linguagens e Tecnologias
 
-## Stack
-
-### Linguagens e tecnologias
-
-- **Java:** desenvolvimento do back-end.
-- **JavaScript:** desenvolvimento de funcionalidades da aplicação.
+- **React:** desenvolvimento back-end.
+- **JavaScript:** desenvolvimento das funcionalidades da aplicação.
 - **React:** desenvolvimento da interface do usuário.
-- **TypeScript:** desenvolvimento do front-end com tipagem estática.
-- **PL/pgSQL:** linguagem procedural utilizada no PostgreSQL.
+- **TypeScript:** desenvolvimento front-end com tipagem estática.
+- **PL/pgSQL:** linguagem procedural utilizada com Supabase/Lovable.
 
-**Banco de dados:** PostgreSQL.
+**Banco de Dados:** Supabase/Lovable.
 
-_Os frameworks, bibliotecas e versões específicas serão detalhados após a confirmação das configurações do projeto._
+_Os frameworks, bibliotecas e versões específicas serão detalhados assim que a configuração do projeto for confirmada._
 
-## Estrutura de pastas
+## Estrutura de Pastas
 
-O projeto será organizado de forma a separar o back-end do front-end, facilitando a organização, manutenção e desenvolvimento das diferentes partes da aplicação.
-
-A estrutura exata de diretórios será documentada conforme a organização efetivamente utilizada no repositório.
+O projeto será organizado para separar o back-end do front-end, facilitando a organização, manutenção e desenvolvimento das diferentes partes da aplicação. A estrutura exata de diretórios será documentada de acordo com a organização efetivamente utilizada no repositório.
 
 ```text
 /
@@ -81,91 +71,69 @@ A estrutura exata de diretórios será documentada conforme a organização efet
 └── supabase/
 ```
 
-_Esta representação é uma referência inicial e deverá ser ajustada para corresponder às pastas reais do repositório._
+_Esta estrutura é uma referência inicial e deve ser ajustada para corresponder às pastas reais no repositório._
 
-## Como rodar
+## Como Executar
 
 ### Pré-requisitos
 
 - React.
 - Node.js e npm.
-- Supabase/Lovable.
+- PostgreSQL.
 - Git.
 
 ### Back-end
 
-O back-end do projeto utiliza Supabase/Lovable Cloud como plataforma de serviços.
+O back-end do projeto utiliza o _Supabase/Lovable Cloud_ como plataforma. O Supabase fornece os seguintes serviços:
 
-O Supabase fornece os seguintes recursos:
+- _Supabase/Lovable:_ gerenciamento de banco de dados e armazenamento de dados.
+- _Autenticação:_ autenticação de usuários.
+- _Storage:_ armazenamento de arquivos e imagens.
+- _Funções RPC:_ execução de funções no banco de dados.
 
-Supabase/Lovable: gerenciamento e armazenamento dos dados.
+A aplicação se comunica diretamente com o Supabase por meio do cliente JavaScript do Supabase, realizando operações em tabelas como `items`, `claims`, `lost_reports` e `profiles`. O projeto também utiliza _funções de servidor do TanStack Start_, incluindo funcionalidades para análise de fotos. O esquema do banco de dados é definido em `schema.sql`.
 
-Autenticação: gerenciamento da autenticação dos usuários.
+### Front-end
 
-Storage: armazenamento de arquivos e imagens.
+O front-end do projeto é desenvolvido utilizando _React 19 e TypeScript_, com TanStack Start e TanStack Router para estruturação e roteamento da aplicação. As principais tecnologias e ferramentas utilizadas são:
 
-Funções RPC: execução de funções diretamente no banco de dados.
+- _React:_ construção da interface do usuário e componentes.
+- _TypeScript:_ tipagem estática e maior segurança no desenvolvimento.
+- _Tailwind CSS:_ estilização da interface.
+- _Vite:_ ambiente de desenvolvimento e builds de produção.
+- _TanStack Start:_ framework da aplicação e funções de servidor.
+- _TanStack Router:_ roteamento da aplicação.
+- _ESLint:_ análise estática de código e identificação de possíveis problemas.
+- _Prettier:_ formatação consistente de código.
+- _Vitest:_ testes automatizados.
 
-A aplicação se comunica diretamente com o Supabase por meio do cliente JavaScript (Supabase JS), realizando operações em tabelas como items, claims, lost_reports e profiles.
-
-O projeto também utiliza funções de servidor do TanStack Start, incluindo funcionalidades para análise de fotografias.
-
-O esquema do banco de dados está definido no arquivo schema.sql.
-
-Front-end
-
-O front-end do projeto é desenvolvido com React 19 e TypeScript, utilizando TanStack Start e TanStack Router para estruturar a aplicação e gerenciar as rotas.
-
-As principais tecnologias e ferramentas utilizadas são:
-
-React: construção da interface e dos componentes.
-
-TypeScript: tipagem estática e maior segurança durante o desenvolvimento.
-
-Tailwind CSS: estilização da interface.
-
-Vite: execução do ambiente de desenvolvimento e compilação para produção.
-
-TanStack Start: estruturação da aplicação e gerenciamento das funções de servidor.
-
-TanStack Router: gerenciamento das rotas da aplicação.
-
-ESLint: análise estática e identificação de possíveis problemas no código.
-
-Prettier: padronização da formatação do código.
-
-Vitest: execução de testes automatizados.
-
-Instalação das dependências:
-
+_Instalando dependências:_
+```bash
 npm install
+```
 
-Execução em ambiente de desenvolvimento:
-
+_Executando o ambiente de desenvolvimento:_
+```bash
 npm run dev
+```
 
-Build para produção:
-
+_Gerando build para produção:_
+```bash
 npm run build
+```
 
-CI/CD
+## CI/CD
 
-O projeto utiliza GitHub Actions para automatizar processos de Integração Contínua (CI), realizando verificações automáticas no código.
+O projeto utiliza o _GitHub Actions_ para automatizar os processos de Integração Contínua (CI). O fluxo de trabalho (workflow) é executado automaticamente quando:
 
-O workflow é executado automaticamente quando ocorre:
+- É feito um push na branch `main`.
+- Um Pull Request direcionado à branch `main` é aberto ou atualizado.
 
-Um push na branch main.
+As seguintes etapas são realizadas durante a execução:
 
-A abertura ou atualização de um Pull Request direcionado à branch main.
+- _Instalação de dependências:_ instala os pacotes necessários usando `npm ci`.
+- _Lint:_ verifica possíveis problemas e inconsistências no código usando `npm run lint`.
+- _Testes automatizados:_ executa os testes utilizando o Vitest.
+- _Build:_ verifica se a aplicação pode ser compilada para produção usando `npm run build`.
 
-Durante a execução, são realizadas as seguintes etapas:
-
-Instalação das dependências: instala os pacotes necessários utilizando npm ci.
-
-Lint: verifica possíveis problemas e inconsistências no código com npm run lint.
-
-Testes automatizados: executa os testes utilizando Vitest.
-
-Build: verifica se a aplicação pode ser compilada para produção com npm run build.
-
-O arquivo de configuração da automação está localizado em .github/workflows/ci.yml.
+O arquivo de configuração da automação está localizado em `.github/workflows/ci.yml`.

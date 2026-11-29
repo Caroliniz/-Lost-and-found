@@ -22,9 +22,12 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="procurar" element={<Search />} />
         <Route path="objeto/:id" element={<ItemDetail />} />
+        {/*O RequireAuth é um componente utilizado para proteger determinadas páginas. 
+        a página ReportFound só poderá ser acessada por usuários autenticados.*/}
         <Route path="achei" element={<RequireAuth><ReportFound /></RequireAuth>} />
         <Route path="perdi" element={<RequireAuth><ReportLost /></RequireAuth>} />
         <Route path="minha-conta" element={<RequireAuth><Account /></RequireAuth>} />
+        {/*A propriedade staff exige que o usuário tenha permissão de funcionário ou administrador.*/}
         <Route path="admin" element={<RequireAuth staff><Admin /></RequireAuth>} />
         <Route path="entrar" element={<Login />} />
         <Route path="cadastro" element={<SignUp />} />

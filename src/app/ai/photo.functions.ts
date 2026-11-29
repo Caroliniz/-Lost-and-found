@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { generateResponse, GatewayError } from "@lovable.dev/ai-gateway";
 import { CATEGORY_IDS, COLOR_IDS } from "@/app/ai/photo-constants";
 
+//Define quais informações a IA deve retornar
 export type PhotoAnalysis = {
   source: "ai";
   category: string;
@@ -12,6 +13,7 @@ export type PhotoAnalysis = {
   note: string;
 };
 
+//Ela recebe a imagem enviada pelo usuário e solicita sua análise à inteligência artificial.
 export const analyzePhoto = createServerFn({ method: "POST" })
   .inputValidator((input: { dataUrl: string }) => {
     if (typeof input?.dataUrl !== "string" || !input.dataUrl.startsWith("data:image/jpeg;base64,"))
@@ -23,12 +25,14 @@ export const analyzePhoto = createServerFn({ method: "POST" })
     async ({
       data,
     }): Promise<{ ok: true; analysis: PhotoAnalysis } | { ok: false; error: string }> => {
+      //Aqui é construído o comando enviado à inteligência artificial.
       const prompt = `Você analisa fotos de objetos perdidos em um campus. Responda SOMENTE com JSON:
 {"category": um de ${JSON.stringify(CATEGORY_IDS)}, "color": um de ${JSON.stringify(COLOR_IDS)},
 "keywords": até 5 palavras-chave curtas em português (ex.: "garrafa","térmica","adesivo"),
 "characteristics": até 4 frases curtas descrevendo detalhes visíveis,
 "sensitive": true se a foto mostrar rosto, documento ou cartão}`;
       try {
+        //Envia o comando e a imagem para o modelo de inteligência artificial.
         const res = await generateResponse({
           model: "openai/gpt-6-astra",
           input: [
@@ -78,6 +82,7 @@ export const analyzePhoto = createServerFn({ method: "POST" })
     },
   );
 
+  //É uma função auxiliar que extrai o texto da resposta da inteligência artificial, independentemente de ele estar em output_text ou dentro de output.
 function extractText(res: unknown): string {
   const r = res as {
     output_text?: string;

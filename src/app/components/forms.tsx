@@ -8,6 +8,7 @@ import { todayISO, type ItemFormValues, type FieldErrors, type PhotoAnalysis } f
 
 type DateKey = "dateFound" | "dateLost";
 
+//É responsável por exibir os campos que o usuário precisa preencher
 type ItemFieldsProps = {
   values: ItemFormValues;
   errors: FieldErrors;

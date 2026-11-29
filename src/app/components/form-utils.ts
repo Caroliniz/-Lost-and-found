@@ -1,5 +1,6 @@
 export const todayISO = () => new Date().toLocaleDateString("sv-SE");
 
+//dados que podem ser sugeridos pela análise da foto feita pela IA, como categoria, cor e características.
 export type PhotoAnalysis = {
   source?: string;
   category?: string;
@@ -10,6 +11,7 @@ export type PhotoAnalysis = {
   note?: string;
 };
 
+//campos do formulário, como nome, categoria, cor, local, data, descrição, foto e contatos.
 export type ItemFormValues = {
   name: string;
   category: string;
@@ -25,9 +27,13 @@ export type ItemFormValues = {
   contactPhone?: string;
 };
 
+//indica se a validação será feita na data em que o objeto foi encontrado ou perdido.
 type DateKey = "dateFound" | "dateLost";
 export type FieldErrors = Partial<Record<keyof ItemFormValues, string>>;
 
+/*Combina os dados preenchidos pelo usuário com as sugestões fornecidas pela IA.
+Por exemplo:
+- Aproveita a cor sugerida pela IA, quando disponível. */
 export function mergeSuggestion<T extends Partial<ItemFormValues>>(
   values: T,
   analysis?: PhotoAnalysis | null,
@@ -45,6 +51,7 @@ export function mergeSuggestion<T extends Partial<ItemFormValues>>(
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
+//Verifica se os campos obrigatórios estão preenchidos corretamente.
 export function validateItemFields(v: ItemFormValues, dateKey: DateKey): FieldErrors {
   const errors: FieldErrors = {};
   if (!v.name || v.name.trim().length < 2) errors.name = "Informe um nome com pelo menos 2 letras.";
@@ -61,6 +68,11 @@ export function validateItemFields(v: ItemFormValues, dateKey: DateKey): FieldEr
   return errors;
 }
 
+/*
+Verifica as informações de contato:
+Exige pelo menos um meio de contato: e-mail ou telefone.
+Confere se o e-mail possui um formato válido.
+Verifica se o telefone possui 10 ou 11 dígitos, incluindo o DDD.*/
 export function validateContact({
   contactEmail,
   contactPhone,

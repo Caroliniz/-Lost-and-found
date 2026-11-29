@@ -3,7 +3,7 @@ import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 
-type ServerEntry = {
+type ServerEntry = { {/*Cria uma variável para armazenar o carregamento do servidor. */}
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
 };
 
@@ -18,8 +18,8 @@ async function getServerEntry(): Promise<ServerEntry> {
   return serverEntryPromise;
 }
 
-// h3 swallows in-handler throws into a normal 500 Response with body
-// {"unhandled":true,"message":"HTTPError"} — try/catch alone never fires for those.
+{/*Verifica se aconteceu um erro grave durante a renderização da página no servidor (SSR).
+Se identificar um erro específico, substitui a resposta por uma página de erro personalizada. */}
 async function normalizeCatastrophicSsrResponse(response: Response): Promise<Response> {
   if (response.status < 500) return response;
   const contentType = response.headers.get("content-type") ?? "";
@@ -44,9 +44,8 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
-// Hosting compresses every response at the edge. Never compress a body (gzip, brotli,
-// CompressionStream) or set content-encoding here or in a server route: the body gets encoded
-// twice and renders garbled.
+{/*A função fetch recebe as requisições, encaminha para o servidor do TanStack Start e devolve uma resposta.
+Se acontecer algum erro inesperado, registra o erro no console e retorna uma página de erro com status HTTP 500. */}
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {

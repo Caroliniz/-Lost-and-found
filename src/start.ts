@@ -3,6 +3,8 @@ import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/r
 import { renderErrorPage } from "./lib/error-page";
 import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
 
+
+{/*Se ocorrer um erro inesperado, exibe uma página personalizada de erro. */}
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
     return await next();
@@ -18,9 +20,7 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
   }
 });
 
-// Start installs this automatically when src/start.ts is absent; defining the
-// file opts out, so re-add it explicitly to keep server functions protected
-// from cross-site requests.
+// Cria uma proteção contra ataques CSRF (Cross-Site Request Forgery). Esse tipo de ataque tenta fazer com que um usuário autenticado execute ações no sistema sem sua autorização.
 const csrfMiddleware = createCsrfMiddleware({
   filter: (ctx) => ctx.handlerType === "serverFn",
 });

@@ -35,6 +35,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     userId ? getMyProfile(userId) : Promise.resolve(null),
   );
 
+  /*Realiza o logout pelo Supabase, desativa o modo de recuperação de senha e limpa dados privados armazenados no cache.
+  Isso evita que informações de um usuário anterior permaneçam disponíveis depois que outra pessoa entrar. */
   const signOut = useCallback(async () => {
     await supabase.auth.signOut();
     setRecovery(false);
@@ -60,5 +62,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [session, profile, profileError, userId, recovery, refreshProfile, signOut],
   );
 
+  /*Disponibiliza todas essas informações para os componentes que utilizam o AuthContext, permitindo que diferentes páginas saibam se existe alguém conectado e quais permissões essa pessoa possui. */
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

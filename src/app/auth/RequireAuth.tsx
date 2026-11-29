@@ -16,6 +16,7 @@ export default function RequireAuth({
   const { user, isStaff, loading, profileError, refreshProfile } = useAuth();
   const location = useLocation();
 
+  //Exibe um indicador de carregamento enquanto o sistema verifica a autenticação.
   if (loading) return <Spinner label="Verificando sua sessão…" />;
   if (!user)
     return <Navigate to="/entrar" replace state={{ from: location.pathname + location.search }} />;
@@ -31,6 +32,7 @@ export default function RequireAuth({
       </div>
     );
   }
+  //Verifica se a página exige acesso de funcionário (staff).
   if (staff && !isStaff) {
     return (
       <div className="mx-auto max-w-xl px-4 py-16 sm:px-6">
